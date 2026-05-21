@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Python-da Siyahılar — Addım-addım HTML İmtahan</title>
+<style>
+:root {
+  --blue:#0b4f9c; --blue2:#07345f; --gold:#f2b705; --green:#15803d; --red:#b91c1c;
+  --bg:#f4f8ff; --card:#ffffff; --line:#d9e5f5;
+}
+* { box-sizing:border-box; }
+body {
+  margin:0; font-family: Arial, Helvetica, sans-serif; background:linear-gradient(135deg,#eef6ff,#ffffff);
+  color:#111827; font-size:18px; line-height:1.55;
+}
+.watermark { position:fixed; inset:0; pointer-events:none; z-index:0; opacity:.055; }
+.watermark::before {
+  content:"Nurəddin İsgəndərov   Nurəddin İsgəndərov   Nurəddin İsgəndərov   Nurəddin İsgəndərov";
+  position:absolute; top:4%; left:-22%; width:150%; transform:rotate(-18deg);
+  font-size:42px; font-weight:700; color:#0b4f9c; white-space:pre-wrap; line-height:3.3;
+}
+.container { max-width:1050px; margin:0 auto; padding:26px 18px 60px; position:relative; z-index:1; }
+.header {
+  background:linear-gradient(135deg,var(--blue2),var(--blue)); color:white; border-radius:22px;
+  padding:28px 30px; box-shadow:0 15px 40px rgba(8,55,99,.18); position:relative; overflow:hidden;
+}
+.header::after { content:"</>"; position:absolute; right:28px; top:8px; font-size:90px; opacity:.12; font-weight:800; }
+h1 { margin:0 0 8px; font-size:38px; letter-spacing:.3px; }
+.subtitle { font-size:21px; opacity:.95; margin-bottom:14px; }
+.meta { display:flex; flex-wrap:wrap; gap:10px; font-size:16px; }
+.badge { background:rgba(255,255,255,.13); border:1px solid rgba(255,255,255,.25); border-radius:999px; padding:6px 12px; }
+.panel, .qcard {
+  background:var(--card); border:1px solid var(--line); border-radius:18px; padding:20px; margin-top:18px;
+  box-shadow:0 8px 26px rgba(8,55,99,.08);
+}
+.info-grid { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+label { font-weight:700; display:block; margin-bottom:6px; }
+input[type=text], input[type=password], input[type=url] {
+  width:100%; padding:12px 14px; border:1px solid #bcd0ea; border-radius:12px; font-size:18px;
+}
+.notice { background:#fff8df; border:1px solid #f4d06f; border-radius:14px; padding:14px 16px; margin-top:14px; }
+.progress-wrap { margin-top:18px; }
+.progress-line { height:14px; background:#e5edf8; border-radius:999px; overflow:hidden; border:1px solid #cbd9ed; }
+.progress-bar { height:100%; width:0; background:linear-gradient(90deg,var(--gold),var(--blue)); transition:.25s; }
+.progress-text { display:flex; justify-content:space-between; font-weight:800; color:var(--blue2); margin-bottom:7px; }
+.qtop { display:flex; justify-content:space-between; gap:12px; align-items:center; margin-bottom:10px; }
+.qnum { font-weight:800; color:var(--blue2); font-size:23px; }
+.level { border-radius:999px; padding:5px 12px; background:#eef6ff; color:var(--blue); font-weight:700; font-size:15px; }
+.qtext { font-weight:700; margin:8px 0 14px; white-space:pre-wrap; font-size:20px; }
+.opt {
+  display:block; padding:12px 13px; border:1px solid #d7e2ef; border-radius:12px; margin:9px 0; cursor:pointer;
+  background:#fbfdff; white-space:pre-wrap;
+}
+.opt:hover { border-color:#7ca8dc; background:#f1f7ff; }
+.opt.selected { border-color:var(--blue); background:#edf6ff; box-shadow:0 0 0 2px rgba(11,79,156,.08); }
+.opt input { transform:scale(1.15); margin-right:9px; }
+.buttons { display:flex; flex-wrap:wrap; gap:10px; margin-top:18px; }
+button {
+  border:none; border-radius:12px; padding:12px 18px; font-size:17px; font-weight:800; cursor:pointer;
+  background:var(--blue); color:white;
+}
+button.secondary { background:#374151; }
+button.gold { background:#d79500; }
+button.red { background:#b91c1c; }
+button:disabled { opacity:.45; cursor:not-allowed; }
+.result { display:none; margin-top:18px; border-radius:18px; padding:20px; border:2px solid var(--blue); background:#f5faff; }
+.result h2 { margin:0 0 8px; color:var(--blue2); }
+.wrong-list { background:white; border:1px solid var(--line); border-radius:12px; padding:12px; margin-top:12px; }
+.teacher { border:1px dashed #9db6d6; background:#fbfdff; margin-top:18px; border-radius:16px; padding:16px; }
+.keybox { display:none; margin-top:12px; background:#0f172a; color:#e5e7eb; border-radius:14px; padding:16px; font-family:Consolas, monospace; white-space:pre-wrap; }
+.footer { text-align:center; color:#4b5563; margin-top:22px; font-weight:700; }
+.small { font-size:15px; color:#4b5563; }
+@media(max-width:720px) {
+  body { font-size:16px; }
+  h1 { font-size:29px; }
+  .info-grid { grid-template-columns:1fr; }
+  .header { padding:22px; }
+  .qtext { font-size:18px; }
+}
+</style>
+</head>
+<body>
+<div class="watermark"></div>
+<div class="container">
+  <div class="header">
+    <h1>Python-da Siyahılar (List)</h1>
+    <div class="subtitle">Addım-addım HTML imtahan: suallar bir-bir açılır, cavabsız növbəti suala keçmək olmur</div>
+    <div class="meta">
+      <span class="badge">İdea müəllifi: Nurəddin İsgəndərov</span>
+      <span class="badge">Əlaqə: 077-429-18-14</span>
+      <span class="badge">Sual sayı: 30</span>
+      <span class="badge">SƏN BACARACAQSAN</span>
+    </div>
+  </div>
+
+  <div id="startPanel" class="panel">
+    <div class="info-grid">
+      <div>
+        <label>Ad</label>
+        <input id="firstName" type="text" placeholder="Adınızı yazın">
+      </div>
+      <div>
+        <label>Soyad</label>
+        <input id="lastName" type="text" placeholder="Soyadınızı yazın">
+      </div>
+    </div>
+    <div class="notice">
+      <b>Qeyd:</b> Hər suala cavab verdikdən sonra “Növbəti sual” düyməsi aktiv olur. Geri qayıdıb cavabı dəyişmək olar.
+      <br><b>Başlama vaxtı:</b> <span id="startTime"></span>
+    </div>
+    <div class="buttons">
+      <button type="button" onclick="startExam()">İmtahana başla</button>
+    </div>
+  </div>
+
+  <div id="examPanel" style="display:none;">
+    <div class="progress-wrap">
+      <div class="progress-text">
+        <span id="progressLabel">Sual 1 / 30</span>
+        <span id="answeredLabel">Cavablandırılıb: 0 / 30</span>
+      </div>
+      <div class="progress-line"><div id="progressBar" class="progress-bar"></div></div>
+    </div>
+
+    <div id="questionBox" class="qcard"></div>
+
+    <div class="panel">
+      <div class="buttons">
+        <button type="button" class="secondary" id="prevBtn" onclick="prevQuestion()">Əvvəlki sual</button>
+        <button type="button" id="nextBtn" onclick="nextQuestion()" disabled>Növbəti sual</button>
+        <button type="button" class="gold" id="finishBtn" onclick="submitExam()" style="display:none;" disabled>İmtahanı bitir</button>
+      </div>
+      <div class="small">Növbəti suala keçmək üçün cari suala mütləq cavab seçilməlidir.</div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div id="result" class="result"></div>
+    <div class="teacher">
+      <b>Müəllim bölməsi</b> — Cavab açarını görmək üçün parolu daxil edin.
+      <div class="info-grid" style="margin-top:10px;">
+        <input id="teacherPass" type="password" placeholder="Parol">
+        <button type="button" class="gold" onclick="showKey()">Cavab açarını göstər</button>
+      </div>
+      <div id="keyBox" class="keybox"></div>
+    </div>
+  </div>
+
+  <div class="footer">Nurəddin İsgəndərov • 077-429-18-14</div>
+</div>
+
+<script>
+const QUESTIONS = [{"n": 1, "q": "Python-da list hansı tip obyekt hesab olunur?", "opts": ["Dəyişdirilə bilməyən obyekt", "Yalnız oxunan obyekt", "Dəyişdirilə bilən obyekt", "Sabit obyekt", "Simvol tipli obyekt"], "level": "Asan"}, {"n": 2, "q": "Aşağıdakı kodun nəticəsi nə olacaq?\n\na = [1, 2, 3]\na.append(4)\nprint(a)", "opts": ["[1, 2, 3]", "[1, 2, 3, 4]", "[4, 1, 2, 3]", "[1, 2, 4]", "Xəta verər"], "level": "Asan"}, {"n": 3, "q": "append() metodu nə edir?", "opts": ["Siyahını silir", "Siyahını sıralayır", "Siyahını tərsinə çevirir", "Siyahının sonuna bir element əlavə edir", "Siyahının surətini yaradır"], "level": "Asan"}, {"n": 4, "q": "Aşağıdakılardan hansı siyahının özünü dəyişir?", "opts": ["a.copy()", "sorted(a)", "a[:]", "a.reverse()", "list(a)"], "level": "Asan"}, {"n": 5, "q": "Aşağıdakı kodun nəticəsi nədir?\n\na = [3, 1, 2]\na.sort()\nprint(a)", "opts": ["[3, 1, 2]", "[2, 1, 3]", "[1, 2, 3]", "[3, 2, 1]", "Xəta verər"], "level": "Asan"}, {"n": 6, "q": "Aşağıdakı kodun nəticəsi nə olacaq?\n\na = [1, 2, 3]\nb = a\nb.append(4)\nprint(a)", "opts": ["[1, 2, 3]", "[4, 1, 2, 3]", "[1, 2, 3, 4]", "[1, 2, 4]", "Xəta verər"], "level": "Orta"}, {"n": 7, "q": "Aşağıdakı kodda a niyə dəyişir?\n\na = [1, 2, 3]\nb = a\nb[0] = 10\nprint(a)", "opts": ["Çünki a avtomatik sıralanır", "Çünki b yeni siyahıdır", "Çünki a və b eyni siyahıya istinad edir", "Çünki Python-da bütün dəyişənlər eynidir", "Çünki print() siyahını dəyişir"], "level": "Orta"}, {"n": 8, "q": "Aşağıdakı kodun nəticəsi nədir?\n\na = [1, 2, 3]\nb = a.copy()\nb.append(4)\nprint(a)\nprint(b)", "opts": ["[1, 2, 3, 4]\n[1, 2, 3, 4]", "[1, 2, 3, 4]\n[1, 2, 3]", "[1, 2, 3]\n[1, 2, 3, 4]", "[4]\n[1, 2, 3]", "Xəta verər"], "level": "Orta"}, {"n": 9, "q": "sorted(a) ilə a.sort() arasındakı əsas fərq nədir?", "opts": ["Hər ikisi eyni işi görür və siyahını dəyişir", "sorted(a) siyahını silir, a.sort() sıralayır", "sorted(a) yeni siyahı yaradır, a.sort() isə siyahının özünü dəyişir", "a.sort() yeni siyahı yaradır, sorted(a) siyahını dəyişir", "Hər ikisi xəta verir"], "level": "Orta"}, {"n": 10, "q": "Aşağıdakı kodun nəticəsi nə olacaq?\n\na = [3, 1, 2]\nb = sorted(a)\nprint(a)\nprint(b)", "opts": ["[1, 2, 3]\n[1, 2, 3]", "[3, 1, 2]\n[1, 2, 3]", "[3, 2, 1]\n[1, 2, 3]", "[1, 2, 3]\n[3, 1, 2]", "Xəta verər"], "level": "Orta"}, {"n": 11, "q": "Aşağıdakı kodun nəticəsi nədir?\n\na = [1, 2]\nb = a + [3]\nprint(a)\nprint(b)", "opts": ["[1, 2, 3]\n[1, 2, 3]", "[1, 2]\n[1, 2, 3]", "[3]\n[1, 2]", "[1, 2]\n[3]", "Xəta verər"], "level": "Orta"}, {"n": 12, "q": "Aşağıdakılardan hansı yeni siyahı yaradır?", "opts": ["a.append(5)", "a.clear()", "a.sort()", "a[:]", "a.reverse()"], "level": "Orta"}, {"n": 13, "q": "Aşağıdakı kodun nəticəsi nə olacaq?\n\na = [1, 2, 3]\na.pop()\nprint(a)", "opts": ["[1, 2, 3]", "[2, 3]", "[1, 2]", "[3]", "Xəta verər"], "level": "Orta"}, {"n": 14, "q": "pop() metodu ilə bağlı doğru fikir hansıdır?", "opts": ["Yalnız siyahını sıralayır", "Elementi siyahıdan silir və həmin elementi qaytarır", "Siyahını tamamilə silir", "Siyahının surətini yaradır", "Siyahıya yeni element əlavə edir"], "level": "Orta"}, {"n": 15, "q": "Aşağıdakı kodun nəticəsi nədir?\n\na = [1, 2, 3]\nx = a.pop(1)\nprint(a)\nprint(x)", "opts": ["[1, 2, 3]\n2", "[2, 3]\n1", "[1, 3]\n2", "[1, 2]\n3", "Xəta verər"], "level": "Orta"}, {"n": 16, "q": "Aşağıdakı kodun nəticəsi nə olacaq?\n\ndef f(x):\n    x.append(10)\n\na = [1, 2]\nf(a)\nprint(a)", "opts": ["[1, 2]", "[10]", "[1, 2, 10]", "[1, 10]", "Xəta verər"], "level": "Çətin"}, {"n": 17, "q": "Aşağıdakı kodun nəticəsi nədir?\n\ndef f(x):\n    x = [10, 20]\n\na = [1, 2]\nf(a)\nprint(a)", "opts": ["[10, 20]", "[1, 2, 10, 20]", "[1, 2]", "[10]", "Xəta verər"], "level": "Çətin"}, {"n": 18, "q": "Aşağıdakı kodda a niyə dəyişmir?\n\ndef f(x):\n    x = [5, 6, 7]\n\na = [1, 2, 3]\nf(a)\nprint(a)", "opts": ["Çünki siyahılar dəyişməz obyektlərdir", "Çünki print() əvvəlki siyahını qaytarır", "Çünki x = [5, 6, 7] yalnız lokal x dəyişənini yeni siyahıya yönləndirir", "Çünki funksiya işləməyib", "Çünki Python funksiyaya siyahı göndərə bilmir"], "level": "Çətin"}, {"n": 19, "q": "Aşağıdakı kodun nəticəsi nə olacaq?\n\ndef f(x):\n    x[0] = 99\n\na = [1, 2, 3]\nf(a)\nprint(a)", "opts": ["[1, 2, 3]", "[99, 2, 3]", "[1, 99, 3]", "[99]", "Xəta verər"], "level": "Çətin"}, {"n": 20, "q": "Aşağıdakı kodun nəticəsi nədir?\n\na = [1, 2, 3]\nb = a\na = [7, 8, 9]\nprint(b)", "opts": ["[7, 8, 9]", "[1, 2, 3, 7, 8, 9]", "[1, 2, 3]", "[8, 9]", "Xəta verər"], "level": "Çətin"}, {"n": 21, "q": "Aşağıdakı kodun nəticəsi nədir?\n\na = [1, 2, 3]\nb = a\na[1] = 20\nprint(b)", "opts": ["[1, 2, 3]", "[1, 20, 3]", "[20, 2, 3]", "[1, 2, 20]", "Xəta verər"], "level": "Çətin"}, {"n": 22, "q": "Aşağıdakı kodun nəticəsi nə olacaq?\n\na = [1, 2, 3]\nb = a[:]\nb[0] = 100\nprint(a)\nprint(b)", "opts": ["[100, 2, 3]\n[100, 2, 3]", "[1, 2, 3]\n[100, 2, 3]", "[100, 2, 3]\n[1, 2, 3]", "[1, 2, 3]\n[1, 2, 3]", "Xəta verər"], "level": "Çətin"}, {"n": 23, "q": "Aşağıdakı kodun nəticəsi nədir?\n\na = [1, 2, 3]\nb = a\nb = b + [4]\nprint(a)\nprint(b)", "opts": ["[1, 2, 3, 4]\n[1, 2, 3, 4]", "[1, 2, 3]\n[1, 2, 3, 4]", "[4]\n[1, 2, 3]", "[1, 2]\n[3, 4]", "Xəta verər"], "level": "Çətin"}, {"n": 24, "q": "Aşağıdakı kodun nəticəsi nə olacaq?\n\na = [1, 2, 3]\nb = a\nb += [4]\nprint(a)\nprint(b)", "opts": ["[1, 2, 3]\n[1, 2, 3, 4]", "[1, 2, 3, 4]\n[1, 2, 3, 4]", "[1, 2, 3]\n[4]", "[4]\n[1, 2, 3]", "Xəta verər"], "level": "Çətin"}, {"n": 25, "q": "Aşağıdakı kodun nəticəsi nədir?\n\ndef f(x):\n    x.append(5)\n    x = [10, 20]\n    x.append(30)\n\na = [1, 2]\nf(a)\nprint(a)", "opts": ["[10, 20, 30]", "[1, 2]", "[1, 2, 5]", "[1, 2, 5, 10, 20, 30]", "Xəta verər"], "level": "Çox çətin"}, {"n": 26, "q": "Aşağıdakı kodun nəticəsi nə olacaq?\n\ndef f(x):\n    y = x\n    y.append(4)\n    x = x.copy()\n    x.append(5)\n    return x\n\na = [1, 2, 3]\nb = f(a)\nprint(a)\nprint(b)", "opts": ["[1, 2, 3]\n[1, 2, 3, 4, 5]", "[1, 2, 3, 4]\n[1, 2, 3, 4, 5]", "[1, 2, 3, 4, 5]\n[1, 2, 3, 4, 5]", "[1, 2, 3]\n[5]", "Xəta verər"], "level": "Çox çətin"}, {"n": 27, "q": "Aşağıdakı kodun nəticəsi nədir?\n\na = [1, 2, 3]\nb = a\nc = b.copy()\nb[1] = 50\nc.append(100)\n\nprint(a)\nprint(b)\nprint(c)", "opts": ["[1, 2, 3]\n[1, 50, 3]\n[1, 2, 3, 100]", "[1, 50, 3]\n[1, 50, 3]\n[1, 2, 3, 100]", "[1, 50, 3, 100]\n[1, 50, 3, 100]\n[1, 50, 3, 100]", "[1, 2, 3, 100]\n[1, 50, 3]\n[1, 2, 3]", "Xəta verər"], "level": "Çox çətin"}, {"n": 28, "q": "Aşağıdakı kodun nəticəsi nə olacaq?\n\ndef f(x):\n    x.reverse()\n    y = sorted(x)\n    x.append(y[0])\n    return y\n\na = [3, 1, 2]\nb = f(a)\n\nprint(a)\nprint(b)", "opts": ["[3, 1, 2]\n[1, 2, 3]", "[2, 1, 3, 1]\n[1, 2, 3]", "[1, 2, 3]\n[2, 1, 3]", "[2, 1, 3]\n[2, 1, 3, 1]", "Xəta verər"], "level": "Çox çətin"}, {"n": 29, "q": "Aşağıdakı kodun nəticəsi nədir?\n\ndef dəyiş(x):\n    for i in range(len(x)):\n        if x[i] % 2 == 0:\n            x[i] = x[i] // 2\n        else:\n            x[i] = x[i] * 2\n    return x\n\na = [4, 7, 10, 3]\nb = a.copy()\nc = dəyiş(b)\n\nprint(a)\nprint(b)\nprint(c)", "opts": ["[2, 14, 5, 6]\n[2, 14, 5, 6]\n[2, 14, 5, 6]", "[4, 7, 10, 3]\n[2, 14, 5, 6]\n[2, 14, 5, 6]", "[4, 7, 10, 3]\n[4, 7, 10, 3]\n[2, 14, 5, 6]", "[2, 14, 5, 6]\n[4, 7, 10, 3]\n[2, 14, 5, 6]", "Xəta verər"], "level": "Çox çətin"}, {"n": 30, "q": "Aşağıdakı kodun nəticəsi nə olacaq?\n\ndef f(x):\n    x.pop()\n    x = x + [100]\n    x[0] = 50\n    return x\n\na = [1, 2, 3]\nb = f(a)\n\nprint(a)\nprint(b)", "opts": ["[50, 2, 100]\n[50, 2, 100]", "[1, 2, 3]\n[50, 2, 100]", "[1, 2]\n[50, 2, 100]", "[50, 2]\n[50, 2, 100]", "Xəta verər"], "level": "Çox çətin"}];
+const encodedKey = "DTc2dHR0d3F6c3p1dww2MXN0dXdwe3N6cnYMNzBz";
+const keySecret = "Nur0774291814";
+const teacherPassword = "14";
+
+// BURAYA öz Google Apps Script Web App URL-ni yerləşdirin:
+const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzWsVpcqaMEEGzIeaPZbF8Hh9BYoS6QjghIpaUztpe3_nt1i5LKdX4nEYCayID8BQ0/exec";
+
+let current = 0;
+let answers = Array(QUESTIONS.length).fill("");
+let examStarted = false;
+let start = new Date();
+
+function decodeKey(enc, key) {
+  const bin = atob(enc);
+  let out = "";
+  for (let i = 0; i < bin.length; i++) out += String.fromCharCode(bin.charCodeAt(i) ^ key.charCodeAt(i % key.length));
+  return out;
+}
+const answerKey = decodeKey(encodedKey, keySecret);
+const letters = ["A","B","C","D","E"];
+
+document.getElementById("startTime").textContent = start.toLocaleString("az-AZ");
+
+function escapeHtml(s) {
+  return String(s).replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;").replaceAll("'","&#039;");
+}
+
+function startExam() {
+  const fn = document.getElementById("firstName").value.trim();
+  const ln = document.getElementById("lastName").value.trim();
+  if (!fn || !ln) {
+    alert("Zəhmət olmasa ad və soyad yazın.");
+    return;
+  }
+  examStarted = true;
+  start = new Date();
+  document.getElementById("startTime").textContent = start.toLocaleString("az-AZ");
+  document.getElementById("startPanel").style.display = "none";
+  document.getElementById("examPanel").style.display = "block";
+  renderQuestion();
+}
+
+function renderQuestion() {
+  const q = QUESTIONS[current];
+  const box = document.getElementById("questionBox");
+  box.innerHTML = `
+    <div class="qtop">
+      <div class="qnum">${q.n}. sual</div>
+      <div class="level">${q.level}</div>
+    </div>
+    <div class="qtext">${escapeHtml(q.q)}</div>
+    ${q.opts.map((op, i) => `
+      <label class="opt ${answers[current] === letters[i] ? "selected" : ""}">
+        <input type="radio" name="answer" value="${letters[i]}" ${answers[current] === letters[i] ? "checked" : ""} onchange="selectAnswer('${letters[i]}')">
+        <b>${letters[i]})</b> ${escapeHtml(op)}
+      </label>
+    `).join("")}
+  `;
+  updateControls();
+}
+
+function selectAnswer(letter) {
+  answers[current] = letter;
+  renderQuestion();
+}
+
+function updateControls() {
+  const answeredCount = answers.filter(Boolean).length;
+  document.getElementById("progressLabel").textContent = `Sual ${current + 1} / ${QUESTIONS.length}`;
+  document.getElementById("answeredLabel").textContent = `Cavablandırılıb: ${answeredCount} / ${QUESTIONS.length}`;
+  document.getElementById("progressBar").style.width = `${Math.round(answeredCount / QUESTIONS.length * 100)}%`;
+  document.getElementById("prevBtn").disabled = current === 0;
+  const hasAnswer = Boolean(answers[current]);
+  document.getElementById("nextBtn").disabled = !hasAnswer;
+  document.getElementById("finishBtn").disabled = answeredCount !== QUESTIONS.length || !hasAnswer;
+  document.getElementById("nextBtn").style.display = current === QUESTIONS.length - 1 ? "none" : "inline-block";
+  document.getElementById("finishBtn").style.display = current === QUESTIONS.length - 1 ? "inline-block" : "none";
+}
+
+function nextQuestion() {
+  if (!answers[current]) {
+    alert("Növbəti suala keçmək üçün əvvəlcə cavab seçin.");
+    return;
+  }
+  if (current < QUESTIONS.length - 1) {
+    current++;
+    renderQuestion();
+    window.scrollTo({top:0, behavior:"smooth"});
+  }
+}
+
+function prevQuestion() {
+  if (current > 0) {
+    current--;
+    renderQuestion();
+    window.scrollTo({top:0, behavior:"smooth"});
+  }
+}
+
+function submitExam() {
+  if (answers.some(a => !a)) {
+    alert("Bütün suallara cavab verilməlidir.");
+    return;
+  }
+  const firstName = document.getElementById("firstName").value.trim();
+  const lastName = document.getElementById("lastName").value.trim();
+  const end = new Date();
+  let correct = 0, wrong = [];
+  for (let i = 0; i < QUESTIONS.length; i++) {
+    if (answers[i] === answerKey[i]) correct++;
+    else wrong.push(i + 1);
+  }
+  const percent = Math.round((correct / QUESTIONS.length) * 100);
+  const payload = {
+    firstName, lastName,
+    score: correct,
+    total: QUESTIONS.length,
+    percent,
+    wrongQuestions: wrong.join(", "),
+    answers: answers.map((a,i)=>`${i+1}-${a}`).join("; "),
+    startTime: start.toLocaleString("az-AZ"),
+    endTime: end.toLocaleString("az-AZ"),
+    topic: "Python-da Siyahılar (List)"
+  };
+
+  showResult(payload, "Göndərilir...");
+  sendToGoogleSheet(payload);
+}
+
+function showResult(payload, sendStatus) {
+  const res = document.getElementById("result");
+  res.style.display = "block";
+  res.innerHTML = `
+    <h2>Nəticə</h2>
+    <p><b>İmtahan verən:</b> ${escapeHtml(payload.firstName)} ${escapeHtml(payload.lastName)}</p>
+    <p><b>Düzgün cavab sayı:</b> ${payload.score} / ${payload.total}</p>
+    <p><b>Faiz:</b> ${payload.percent}%</p>
+    <p><b>Başlama vaxtı:</b> ${escapeHtml(payload.startTime)}</p>
+    <p><b>Bitmə vaxtı:</b> ${escapeHtml(payload.endTime)}</p>
+    <div class="wrong-list"><b>Səhv cavab verilən suallar:</b><br>${payload.wrongQuestions || "Yoxdur"}</div>
+    <div class="wrong-list"><b>Şagirdin cavabları:</b><br>${escapeHtml(payload.answers)}</div>
+    <div class="wrong-list"><b>Google Sheets statusu:</b><br><span id="sheetStatus">${escapeHtml(sendStatus)}</span></div>
+    <p style="color:#6b7280;"><b>Qeyd:</b> Doğru cavablar bu nəticə bölməsində göstərilmir.</p>
+  `;
+  res.scrollIntoView({behavior:"smooth"});
+}
+
+function sendToGoogleSheet(payload) {
+  const status = document.getElementById("sheetStatus");
+  if (!GOOGLE_SCRIPT_URL || GOOGLE_SCRIPT_URL.includes("PASTE_YOUR")) {
+    status.textContent = "Google Apps Script URL yerləşdirilməyib. Faylda GOOGLE_SCRIPT_URL sətrinə Web App URL yazın.";
+    return;
+  }
+  fetch(GOOGLE_SCRIPT_URL, {
+    method: "POST",
+    mode: "no-cors",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(payload)
+  })
+  .then(() => {
+    status.textContent = "Nəticə Google Sheet-ə göndərildi.";
+  })
+  .catch(err => {
+    status.textContent = "Göndərmə zamanı problem oldu: " + err;
+  });
+}
+
+function showKey() {
+  const pass = document.getElementById("teacherPass").value;
+  const box = document.getElementById("keyBox");
+  if (pass !== teacherPassword) {
+    box.style.display = "block";
+    box.textContent = "Parol yanlışdır.";
+    return;
+  }
+  box.style.display = "block";
+  let rows = [];
+  for (let i=0;i<answerKey.length;i++) rows.push(`${i+1}-${answerKey[i]}`);
+  box.textContent = "CAVAB AÇARI\n" + rows.join("; ");
+}
+</script>
+</body>
+</html>
